@@ -40,8 +40,7 @@ export const ProjectsData = [
     height: 30,
     width: 30,
     animation: 'scale-110',
-    type: undefined,
-    status: 'In development'
+    type: undefined
   },
 
   {
