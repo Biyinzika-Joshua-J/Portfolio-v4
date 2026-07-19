@@ -44,6 +44,18 @@ export const ProjectsData = [
     status: 'In development'
   },
 
+  {
+    title: 'Liistr',
+    description:
+      'A real-estate directory for rentals, homes, land, agents, and verified property discovery in Uganda and East Africa.',
+    image: '/logos/liistr-logo.png',
+    url: 'https://liistr.com',
+    height: 30,
+    width: 30,
+    animation: 'scale-110',
+    type: undefined
+  },
+
   /*{
     title: 'Sell Online',
     description: 'A ShadCN UI Kit built for Solo-developers, Indie-hackers and everybody else who sucks at design and wants to ship fast.',
