@@ -116,6 +116,7 @@ export default function Home() {
                   description={article.description}
                   Icon={article.icon}
                   url={article.url}
+                  publishedAt={article.publishedAt}
                   width={article.width}
                   height={article.height}
                   animation={article.animation}

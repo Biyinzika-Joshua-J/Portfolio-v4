@@ -1,12 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from '@/components/ui/card';
-import Image from 'next/image';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { Badge } from './ui/badge';
 
@@ -19,6 +11,7 @@ interface Props {
   height?: number;
   animation: string;
   medium?: string;
+  publishedAt?: string;
 }
 
 const ArticleCard = ({
@@ -29,7 +22,8 @@ const ArticleCard = ({
   width,
   height,
   animation,
-  medium
+  medium,
+  publishedAt
 }: Props) => {
   return (
     <Link href={url} target="_blank" className="break-inside-avoid mb-10 block">
@@ -53,6 +47,9 @@ const ArticleCard = ({
         </CardHeader>
         <CardContent>
           <p>{description}</p>
+          {publishedAt ? (
+            <p className="mt-4 text-sm text-muted-foreground">Published {publishedAt}</p>
+          ) : null}
         </CardContent>
       </Card>
     </Link>
