@@ -32,14 +32,16 @@ export default function Home() {
       <div className="flex md:flex-row flex-col gap-10">
         <div className="md:w-1/2 w-full ">
           <div className="flex flex-col max-md:flex-row ">
-            <div className="bg-primary p-4 rounded-full inline-block w-fit  max-md:self-center">
-              <Image
-                src="/joshua.jpeg"
-                alt="Joshua Biyinzika"
-                width={180}
-                height={180}
-                className="rounded-full"
-              />
+            <div className="bg-primary p-4 rounded-full inline-flex w-fit self-start max-md:self-center">
+              <div className="h-[180px] w-[180px] overflow-hidden rounded-full">
+                <Image
+                  src="/joshua.png"
+                  alt="Joshua Biyinzika"
+                  width={180}
+                  height={180}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
             <div className="space-y-4 max-md:pl-4 py-4">
               <h1 className="text-4xl font-bold py-2">Joshua Biyinzika</h1>
@@ -51,27 +53,10 @@ export default function Home() {
           </div>
 
           <p className="text-lg mt-2">
-            Hey, I&apos;m Joshua, a software engineer with 4 years of experience building and
-            shipping products across web platforms, developer tooling, and backend systems. I care
-            about clean architecture and fast execution. I&apos;m currently building{' '}
-            <Link
-              className="text-blue-500 font-bold underline-offset-2 underline hover:text-blue-800"
-              target="_blank"
-              href={'https://posiboo.com'}
-            >
-              Posiboo
-            </Link>{' '}
-            and I enjoy working low level too, especially with compilers. I&apos;m comfortable with
-            TypeScript, Python, and JavaScript, and familiar with C++, C and Rust. I&apos;ve built
-            SaaS products, APIs, internal tools, and customer-facing systems with an eye on
-            performance, maintainability, and real business outcomes.{' '}
-            {/*<Link
-              className="text-blue-500 font-bold underline-offset-2 underline hover:text-blue-800"
-              href={'/sell-online'}
-              target="_blank"
-            >
-              Sell online
-            </Link>*/}
+            I&apos;m Joshua, a software engineer who builds web apps, backend systems, APIs, SaaS
+            products, and developer tools. I mainly work with TypeScript, Node.js, Nest.js, and
+            PostgreSQL. I enjoy taking products from idea to launch and building software that is
+            clean, reliable, and useful.
           </p>
           <div className="flex items-center space-x-4 mt-6">
             {socialLinks.map((link) => (
