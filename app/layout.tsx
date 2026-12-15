@@ -5,7 +5,7 @@ import './globals.css';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import StoreProvider from '@/providers/StoreProvider';
 
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { GoogleTagManager } from '@next/third-parties/google';
 
 import { SiteDescription } from '@/data/data';
 
@@ -58,6 +58,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <GoogleTagManager gtmId="GTM-5F3MV534" />
       <body
         className={`${inter.className} min-h-screen bg-background text-foreground transition-colors`}
       >
@@ -69,8 +70,6 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
-
-        {/* <GoogleAnalytics gaId="G-id-here" /> */}
       </body>
     </html>
   );
