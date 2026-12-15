@@ -1,6 +1,6 @@
 import 'server-only';
 
-const ORGANI_API_BASE_URL = 'https://pepa.dev/api/v1/';
+const DEFAULT_API_BASE_URL = 'https://pepa.dev/api/v1/';
 const DEFAULT_BLOG_SLUG = 'josh-codesdevblog';
 
 type Nullable<T> = T | null;
@@ -24,6 +24,17 @@ export interface OrganiCategory {
   id?: string;
   name: string;
   slug: string;
+  imageUrl?: string | null;
+}
+
+export interface OrganiCategoryListItem {
+  id: string;
+  name: string;
+  slug: string;
+  featured?: boolean;
+  description: string | null;
+  imageUrl: string | null;
+  counts: { posts: number };
 }
 
 export interface OrganiTag {
@@ -38,7 +49,7 @@ export interface OrganiPostListItem {
   slug: string;
   excerpt: Nullable<string>;
   featuredImageUrl: Nullable<string>;
-  publishedAt: string;
+  publishedAt: Nullable<string>;
   readingTimeMins: Nullable<number>;
   author: Nullable<OrganiAuthorSummary>;
   categoryCount: number;
@@ -53,7 +64,7 @@ export interface OrganiPost {
   slug: string;
   excerpt: Nullable<string>;
   featuredImageUrl: Nullable<string>;
-  publishedAt: string;
+  publishedAt: Nullable<string>;
   readingTimeMins: Nullable<number>;
   blog: {
     id: string;
@@ -63,28 +74,25 @@ export interface OrganiPost {
   author: Nullable<OrganiAuthorDetails>;
   categoryCount: number;
   tagCount: number;
-  htmlContent: string;
+  htmlContent: Nullable<string>;
   seoTitle: Nullable<string>;
   seoDescription: Nullable<string>;
   categories: OrganiCategory[];
   tags: OrganiTag[];
 }
 
-interface OrganiPostsResponse {
-  items: Array<{
-    id: string;
-    title: string;
-    slug: string;
-    excerpt: Nullable<string>;
-    featuredImageUrl: Nullable<string>;
-    publishedAt: string;
-    readingTimeMins: Nullable<number>;
-    author: Nullable<OrganiAuthorSummary>;
-    categoryCount: number;
-    tagCount: number;
-    categories?: OrganiCategory[];
-    tags?: OrganiTag[];
-  }>;
+export interface PepaPagination {
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+interface PaginatedResponse<T> {
+  items: T[];
+  pagination?: PepaPagination;
 }
 
 interface GetPostsOptions {
@@ -98,21 +106,22 @@ interface GetPostsOptions {
 }
 
 function getApiKey() {
-  const apiKey = process.env.ORGANI_API_KEY;
+  const apiKey = process.env.PEPA_API_KEY || process.env.ORGANI_API_KEY;
 
   if (!apiKey) {
-    throw new Error('Missing ORGANI_API_KEY environment variable.');
+    throw new Error('Missing PEPA_API_KEY or ORGANI_API_KEY environment variable.');
   }
 
   return apiKey;
 }
 
 function getBlogSlug() {
-  return process.env.ORGANI_BLOG_SLUG || DEFAULT_BLOG_SLUG;
+  return process.env.PEPA_BLOG_SLUG || process.env.ORGANI_BLOG_SLUG || DEFAULT_BLOG_SLUG;
 }
 
 function createUrl(path: string, query: Record<string, string | number | undefined>) {
-  const url = new URL(path, ORGANI_API_BASE_URL);
+  const baseUrl = process.env.PEPA_API_BASE_URL || DEFAULT_API_BASE_URL;
+  const url = new URL(path, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
 
   Object.entries(query).forEach(([key, value]) => {
     if (value !== undefined && value !== '') {
@@ -121,6 +130,12 @@ function createUrl(path: string, query: Record<string, string | number | undefin
   });
 
   return url;
+}
+
+export class PepaApiError extends Error {
+  constructor(public readonly status: number) {
+    super(`Pepa request failed with status ${status}.`);
+  }
 }
 
 async function organiFetch<T>(path: string, query: Record<string, string | number | undefined>) {
@@ -132,14 +147,14 @@ async function organiFetch<T>(path: string, query: Record<string, string | numbe
   });
 
   if (!response.ok) {
-    throw new Error(`Organi request failed with status ${response.status}.`);
+    throw new PepaApiError(response.status);
   }
 
   return (await response.json()) as T;
 }
 
-export async function getOrganiPosts(options: GetPostsOptions = {}) {
-  const response = await organiFetch<OrganiPostsResponse>('posts', {
+export async function getOrganiPostsPage(options: GetPostsOptions = {}) {
+  return organiFetch<PaginatedResponse<OrganiPostListItem>>('posts', {
     blogSlug: options.blogSlug || getBlogSlug(),
     page: options.page,
     limit: options.limit,
@@ -148,8 +163,44 @@ export async function getOrganiPosts(options: GetPostsOptions = {}) {
     authorSlug: options.authorSlug,
     search: options.search
   });
+}
 
+export async function getOrganiPosts(options: GetPostsOptions = {}) {
+  const response = await getOrganiPostsPage(options);
   return response.items;
+}
+
+export async function getOrganiFeaturedPosts(limit = 6) {
+  return organiFetch<PaginatedResponse<OrganiPostListItem>>('featured-posts', {
+    blogSlug: getBlogSlug(),
+    page: 1,
+    limit
+  });
+}
+
+export async function getAllOrganiCategories(featured?: boolean) {
+  const categories: OrganiCategoryListItem[] = [];
+  let page = 1;
+
+  while (true) {
+    const response = await organiFetch<PaginatedResponse<OrganiCategoryListItem>>('categories', {
+      blogSlug: getBlogSlug(),
+      page,
+      limit: 100,
+      featured: featured === undefined ? undefined : String(featured)
+    });
+    categories.push(
+      ...response.items.filter(
+        (category) => featured === undefined || category.featured === featured
+      )
+    );
+
+    if (!response.pagination?.hasNextPage) {
+      return categories;
+    }
+
+    page += 1;
+  }
 }
 
 export async function getOrganiPost(postSlug: string, blogSlug = getBlogSlug()) {

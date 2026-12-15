@@ -4,8 +4,15 @@ const absoluteDateFormatter = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric'
 });
 
-export function formatPublishedAt(dateString: string) {
+export function formatPublishedAt(dateString: string | null) {
+  if (!dateString) {
+    return 'Date unavailable';
+  }
+
   const publishedAt = new Date(dateString);
+  if (Number.isNaN(publishedAt.getTime())) {
+    return 'Date unavailable';
+  }
   const diffMs = Date.now() - publishedAt.getTime();
   const dayMs = 24 * 60 * 60 * 1000;
 
