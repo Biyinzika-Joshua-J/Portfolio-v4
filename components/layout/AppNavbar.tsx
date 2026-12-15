@@ -14,6 +14,9 @@ export default function AppNavbar() {
         </Link>
 
         <div className="flex items-center gap-3">
+          <Link href="/blog" className="text-sm font-medium text-foreground hover:underline">
+            Blog
+          </Link>
           <ThemeToggleButton />
         </div>
       </div>
