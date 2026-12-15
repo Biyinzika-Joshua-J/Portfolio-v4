@@ -24,15 +24,11 @@ export default async function BlogPage() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-12">
         <section className="space-y-4 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-muted-foreground">
-            Writing
+            BLOG
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-6xl">
-            I build things and write sometimes...
+            I Write Things.
           </h1>
-          <p className="mx-auto max-w-2xl text-base leading-7 text-muted-foreground md:text-lg">
-            Tech, Faith, Fiction, Philosophy, Entrepreneurship and all those unhinged ideas I
-            definitely don&apos;t want my mom reading xD
-          </p>
         </section>
 
         <section className="space-y-6" aria-labelledby="categories-heading">
@@ -40,7 +36,7 @@ export default async function BlogPage() {
             Featured Categories
           </h2>
           {categories.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {categories.map((category) => (
                 <CategoryCard key={category.id} category={category} />
               ))}
