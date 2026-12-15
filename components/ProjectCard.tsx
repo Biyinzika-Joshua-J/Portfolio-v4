@@ -1,82 +1,44 @@
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Badge } from './ui/badge';
 
 interface Props {
-  title?: string;
+  title: string;
   description: string;
-  image: string | undefined;
+  technologies: string[];
+  image?: string;
   url: string;
-  width?: number;
-  height?: number;
-  animation: string;
-  type?: string | undefined;
-  status?: string | undefined;
 }
 
-const ProjectCard = ({
-  title,
-  description,
-  image,
-  url,
-  width,
-  height,
-  animation,
-  type,
-  status
-}: Props) => {
+const ProjectCard = ({ title, description, technologies, image, url }: Props) => {
   return (
-    <Link href={url} target="_blank" className="break-inside-avoid mb-10 block">
-      <Card className="hover:bg-secondary group rounded-3xl  transition-colors">
-        <CardHeader>
-          <CardTitle className="flex items-center justify-between">
-            <div className="flex space-x-2 items-center">
-              <div>
-                {image && (
-                  <Image
-                    src={image}
-                    width={width ? width : 100}
-                    height={height ? height : 100}
-                    alt={'logo'}
-                    className={`transition-transform duration-300 ease-in-out transform group-hover:rotate-6`}
-                  />
-                )}
-              </div>
-
-              <div>{title && <h2 className="text-xl">{title}</h2>}</div>
+    <Link
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="block h-full rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <Card className="flex h-full flex-col rounded-3xl transition-colors hover:bg-secondary">
+        <CardHeader className="flex flex-row items-center gap-3 space-y-0 pb-4">
+          {image && (
+            <div className="relative h-10 w-16 shrink-0">
+              <Image src={image} alt="" fill sizes="64px" className="object-contain" />
             </div>
-
-            <div className="flex items-center gap-2">
-              <Badge className="bg-primary text-accent text-center">{type || 'Startup'}</Badge>
-              {status && (
-                <Badge
-                  variant="outline"
-                  className={
-                    status.toLowerCase() === 'discontinued'
-                      ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300'
-                      : status.toLowerCase() === 'in development'
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300'
-                        : status.toLowerCase() === 'inactive'
-                          ? 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300'
-                          : 'text-center'
-                  }
-                >
-                  {status}
-                </Badge>
-              )}
-            </div>
+          )}
+          <CardTitle className="text-xl leading-snug">
+            {title === 'Pepa' ? (
+              <>
+                <span className="text-green-800 dark:text-green-500">P</span>e
+                <span className="text-green-800 dark:text-green-500">p</span>a
+              </>
+            ) : (
+              title
+            )}
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <p>{description}</p>
+        <CardContent className="flex flex-1 flex-col gap-5">
+          <p className="leading-relaxed">{description}</p>
+          <p className="mt-auto text-sm text-muted-foreground">{technologies.join(' · ')}</p>
         </CardContent>
       </Card>
     </Link>

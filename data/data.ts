@@ -9,117 +9,68 @@ import { Icon } from 'next/dist/lib/metadata/types/metadata-types';
 
 export const ProjectsData = [
   {
-    title: '',
-    description:
-      'Property management software for Ugandan property managers and landlords, with tenant file management, rent tracking, and maintenance ticket handling.',
-    image: '/logos/tenaar.png',
-    url: 'https://tenaar.com',
-    height: 32,
-    width: 108,
-    animation: 'scale-110'
-  },
-
-  {
     title: 'Posiboo',
     description:
-      'A JSON/HTML to PDF generation API that allows you to create PDFs from JSON or HTML templates.',
+      'A PDF generation API that allows developers to create documents from JSON data and HTML templates. It supports background processing and file storage, making it easier to integrate document generation into existing applications.',
+    technologies: ['NestJS', 'TypeScript', 'PostgreSQL', 'BullMQ'],
     image: '/logos/posiboo.png',
-    url: 'https://posiboo.com',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    type: undefined
+    url: 'https://posiboo.com'
   },
-
   {
-    title: 'Sorting Algorithms Visualizer',
+    title: 'Tenaar',
     description:
-      'A web app that visualizes sorting algorithms like bubble sort, selection sort, insertion sort, merge sort and quick sort.',
-    image: '',
-    url: 'https://cs-sorting-algorithms-visualizer.netlify.app/',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    type: 'Side Project'
+      'A property management application that helps property managers and landlords manage rental properties, tenant records, rent payments and maintenance requests from a single platform.',
+    technologies: ['Next.js', 'PostgreSQL'],
+    image: '/logos/tenaar.png',
+    url: 'https://tenaar.com'
   },
-
-  {
-    title: 'Recursive Descent Parser',
-    description:
-      'A JavaScript implementation of a recursive descent parser that parses a language with similar syntax to JavaScript and creates an AST.',
-    image: '/logos/github.jpg',
-    url: 'https://github.com/Biyinzika-Joshua-J/Predictive-Recursive-Descent-Parser',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    type: 'Side Project'
-  },
-
-  /*{
-    title: 'Sell Online',
-    description: 'A ShadCN UI Kit built for Solo-developers, Indie-hackers and everybody else who sucks at design and wants to ship fast.',
-    // image: '/logos/posiboo.png',
-    url: 'https://josh-codes.dev/sell-online',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    type: 'Business'
-  }, */
-
   {
     title: 'Pepa',
     description:
-      'A platform that helps you add a blog to your web app in less than 5 minutes. Fun fact: Pepa currently powers the josh-codes.dev/blog blog.',
-    image: '/logos/organi.png',
-    url: 'https://pepa.dev',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    type: undefined
+      'A content management platform that allows developers to add blogging functionality to their applications without building a publishing system from scratch. Pepa also powers the blog on this website.',
+    technologies: ['Next.js', 'PostgreSQL'],
+    image: '',
+    url: 'https://pepa.dev'
   },
-
+  {
+    title: 'Sorting Algorithms Visualizer',
+    description:
+      'An interactive application that helps users understand sorting algorithms by visualizing how data is rearranged at each step. It includes bubble sort, selection sort, insertion sort, merge sort and quicksort.',
+    technologies: ['TypeScript', 'React.js'],
+    image: '',
+    url: 'https://cs-sorting-algorithms-visualizer.netlify.app/'
+  },
   {
     title: 'Liistr',
     description:
-      'A real-estate directory for rentals, homes, land, agents, and verified property discovery in Uganda and East Africa.',
+      'A real estate directory that allows users to publish, browse and search property listings, including residential properties, commercial spaces and land.',
+    technologies: ['Next.js', 'PostgreSQL'],
     image: '/logos/liistr-logo.png',
-    url: 'https://liistr.com',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    type: undefined
-  },
-
-  {
-    title: 'Inverted Index Algorithm',
-    description:
-      'A Python implementation of an inverted index algorithm that creates an inverted index from a collection of documents and allows for searching the documents.',
-    image: '/logos/github.jpg',
-    url: 'https://github.com/Biyinzika-Joshua-J/Expansive_Search',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    type: 'Side Project'
-  },
-
-  {
-    title: '',
-    description:
-      'A platform that aggregates remote jobs into one place. Features state of the art web scraping.',
-    image: '/logos/remotla_logo.webp',
-    url: 'https://beta.remotla.com',
-    animation: 'rotate-6',
-    status: 'Discontinued'
+    url: 'https://liistr.com'
   },
   {
     title: 'Tabioo',
-    description: 'A tool for designing entity relationship diagrams for databases.',
+    description:
+      'A visual database design tool for creating entity-relationship diagrams. It helps developers plan database structures and understand relationships between different entities before implementation.',
+    technologies: ['Next.js'],
     image: '/logos/tabioo.ico',
-    url: 'https://tabioo.josh-codes.dev/',
-    height: 30,
-    width: 30,
-    animation: 'scale-110',
-    status: 'Inactive'
+    url: 'https://tabioo.josh-codes.dev/schema'
+  },
+  {
+    title: 'Recursive Descent Parser',
+    description:
+      'A parser built from scratch in JavaScript that processes a programming language with JavaScript-like syntax and converts it into an abstract syntax tree for further processing.',
+    technologies: ['JavaScript'],
+    image: '/logos/github.jpg',
+    url: 'https://github.com/Biyinzika-Joshua-J/Predictive-Recursive-Descent-Parser'
+  },
+  {
+    title: 'Inverted Index',
+    description:
+      'A Python implementation of an inverted index that organizes words and their locations across a collection of documents, allowing users to retrieve relevant documents without searching through each one individually.',
+    technologies: ['Python'],
+    image: '/logos/github.jpg',
+    url: 'https://github.com/Biyinzika-Joshua-J/Expansive_Search'
   }
 ];
 

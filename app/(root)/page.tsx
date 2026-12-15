@@ -125,20 +125,16 @@ export default function Home() {
 
         <div className="w-full">
           <ScrollArea className="md:max-h-screen md:overflow-y-auto hide-scrollbar">
-            <h2 className="text-2xl font-bold mb-6">My small bets</h2>
-            <div className="columns-2 gap-10 max-md:columns-1 mt-4">
+            <h2 className="text-2xl font-bold mb-6">Selected Projects</h2>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {ProjectsData.map((project) => (
                 <ProjectCard
                   key={project.title}
                   title={project.title}
                   description={project.description}
+                  technologies={project.technologies}
                   image={project.image}
                   url={project.url}
-                  width={project.width}
-                  height={project.height}
-                  animation={project.animation}
-                  type={project.type || undefined}
-                  status={project.status || undefined}
                 />
               ))}
             </div>
