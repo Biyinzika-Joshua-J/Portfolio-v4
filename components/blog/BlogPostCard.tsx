@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
-import { Avatar, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { formatPublishedAt, formatReadingTime } from '@/lib/blog';
+import { formatPublishedAt, formatReadingTime, getAuthorInitials } from '@/lib/blog';
 import type { OrganiPostListItem } from '@/lib/organi';
 import { cn } from '@/lib/utils';
 
@@ -66,17 +67,6 @@ export default function BlogPostCard({ post, compact = false }: BlogPostCardProp
           >
             {post.title}
           </CardTitle>
-
-          {post.excerpt && (
-            <p
-              className={cn(
-                'max-w-3xl text-base leading-7 text-muted-foreground',
-                compact && 'line-clamp-3 text-sm leading-6'
-              )}
-            >
-              {post.excerpt}
-            </p>
-          )}
         </CardHeader>
 
         <CardContent className={cn('space-y-4 pt-6', compact && 'mt-auto pt-0')}>
@@ -93,22 +83,21 @@ export default function BlogPostCard({ post, compact = false }: BlogPostCardProp
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-4 text-sm text-muted-foreground">
-            {!compact && (
-              <div className="flex items-center gap-3">
-                {post.author?.avatarUrl && (
-                  <Avatar className="h-8 w-8 border border-border">
-                    <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
-                  </Avatar>
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground/80 transition-colors group-hover:text-foreground">
+            Read more
+            <ArrowRight aria-hidden="true" size={16} />
+          </span>
+          {post.author && (
+            <div className="flex items-center gap-3 text-sm text-muted-foreground">
+              <Avatar className="h-8 w-8 border border-border">
+                {post.author.avatarUrl && (
+                  <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
                 )}
-                <span>{post.author?.name || 'Unknown author'}</span>
-              </div>
-            )}
-
-            <span className="font-medium text-foreground/80 transition-colors group-hover:text-foreground">
-              Read More -&gt;
-            </span>
-          </div>
+                <AvatarFallback>{getAuthorInitials(post.author.name)}</AvatarFallback>
+              </Avatar>
+              <span>{post.author.name}</span>
+            </div>
+          )}
         </CardContent>
       </Card>
     </Link>

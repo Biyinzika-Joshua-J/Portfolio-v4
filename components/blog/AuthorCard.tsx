@@ -17,7 +17,7 @@ export default function AuthorCard({ author }: AuthorCardProps) {
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
   return (
-    <Card className="w-full max-w-md rounded-[2rem] border-border bg-card shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
+    <Card className="w-full max-w-md rounded-[2rem] border-border bg-secondary shadow-[0_20px_60px_rgba(15,23,42,0.08)]">
       <CardContent className="space-y-5 p-6 text-center">
         <div className="flex flex-col items-center gap-4">
           <Avatar className="h-16 w-16 border border-border">

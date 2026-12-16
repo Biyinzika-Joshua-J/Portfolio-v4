@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import AuthorCard from '@/components/blog/AuthorCard';
 import BlogPostCard from '@/components/blog/BlogPostCard';
 import { formatPublishedAt, formatReadingTime } from '@/lib/blog';
+import { cn } from '@/lib/utils';
 import {
   getAllOrganiCategories,
   getOrganiPost,
@@ -164,8 +165,18 @@ export default async function BlogPostPage({ params, searchParams }: BlogPostPag
 
   return (
     <main className="min-h-screen bg-background px-6 py-10 text-foreground transition-colors md:px-8 md:py-12">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
-        <article className="mx-auto w-full max-w-4xl overflow-hidden rounded-[2.25rem] border border-border bg-card text-card-foreground shadow-[0_20px_80px_rgba(15,23,42,0.10)]">
+      <div
+        className={cn(
+          'mx-auto grid w-full max-w-7xl grid-cols-1 gap-8',
+          post.author && 'lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start'
+        )}
+      >
+        <article
+          className={cn(
+            'mx-auto w-full min-w-0 max-w-4xl overflow-hidden rounded-[2.25rem] border border-border bg-card text-card-foreground shadow-[0_20px_80px_rgba(15,23,42,0.10)]',
+            post.author && 'lg:mx-0 lg:max-w-none'
+          )}
+        >
           <div className="space-y-10 p-6 md:p-10">
             <header className="space-y-8 text-center">
               <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground">
@@ -217,22 +228,16 @@ export default async function BlogPostPage({ params, searchParams }: BlogPostPag
               className="max-w-none text-lg leading-8 text-muted-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:border-l-4 [&_blockquote]:border-border [&_blockquote]:pl-6 [&_blockquote]:italic [&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_h1]:mt-10 [&_h1]:text-4xl [&_h1]:font-semibold [&_h1]:leading-tight [&_h1]:tracking-tight [&_h1]:text-foreground [&_h2]:mt-10 [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:text-foreground [&_h3]:mt-8 [&_h3]:text-2xl [&_h3]:font-semibold [&_h3]:text-foreground [&_li]:ml-6 [&_li]:list-disc [&_ol]:space-y-3 [&_p]:my-5 [&_pre]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-[1.5rem] [&_pre]:bg-slate-950 [&_pre]:p-5 [&_pre]:text-sm [&_pre]:leading-7 [&_pre]:text-slate-100 [&_strong]:text-foreground [&_ul]:space-y-3"
               dangerouslySetInnerHTML={{ __html: post.htmlContent ?? '' }}
             />
-
-            {post.author && (
-              <div className="space-y-8 pt-6">
-                <hr className="border-border" />
-                <div className="space-y-4">
-                  <p className="text-center text-sm font-semibold uppercase tracking-[0.3em] text-muted-foreground">
-                    Author
-                  </p>
-                  <div className="flex justify-center">
-                    <AuthorCard author={post.author} />
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </article>
+        {post.author && (
+          <aside
+            aria-label="About the author"
+            className="mx-auto w-full max-w-md lg:sticky lg:top-24 lg:mx-0 lg:max-w-none"
+          >
+            <AuthorCard author={post.author} />
+          </aside>
+        )}
       </div>
     </main>
   );
