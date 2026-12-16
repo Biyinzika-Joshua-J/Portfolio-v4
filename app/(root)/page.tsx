@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { MapPin, Linkedin, Github, Twitter } from 'lucide-react';
+import { MapPin, Linkedin, Github, Twitter, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import TooltipWrapper from '@/components/TooltipWrapper';
 import ProjectCard from '@/components/ProjectCard';
@@ -67,9 +67,10 @@ export default function Home() {
               <DialogTrigger asChild>
                 <button
                   type="button"
-                  className="font-medium text-primary underline underline-offset-4 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex items-center gap-1 font-medium text-primary hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  Read more
+                  <span className="underline underline-offset-4">Read more</span>
+                  <ArrowRight aria-hidden="true" size={16} />
                 </button>
               </DialogTrigger>
             </p>
@@ -139,7 +140,7 @@ export default function Home() {
               ))}
             </div>
 
-            <h2 className="text-2xl font-bold my-6">My articles</h2>
+            <h2 className="text-2xl font-bold my-6">Technical Writing</h2>
             <div className="columns-2 gap-10 max-md:columns-1 mt-4">
               {ArticlesData.map((article) => (
                 <ArticleCard

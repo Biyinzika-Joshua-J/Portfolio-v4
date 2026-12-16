@@ -24,10 +24,10 @@ export default async function BlogPage() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-12">
         <section className="space-y-4 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.3em] text-muted-foreground">
-            BLOG
+            ARTICLES
           </p>
           <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-6xl">
-            I Write Things.
+            I write things.
           </h1>
         </section>
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 import { ThemeToggleButton } from '@/components/Theme/ThemeToggleButton';
 
@@ -14,8 +15,12 @@ export default function AppNavbar() {
         </Link>
 
         <div className="flex items-center gap-3">
-          <Link href="/blog" className="text-sm font-medium text-foreground hover:underline">
-            Articles
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1 text-sm font-medium text-foreground"
+          >
+            <span className="underline underline-offset-4">My Articles</span>
+            <ArrowRight aria-hidden="true" size={16} />
           </Link>
           <ThemeToggleButton />
         </div>
