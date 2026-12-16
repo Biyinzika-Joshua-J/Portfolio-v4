@@ -143,7 +143,7 @@ async function organiFetch<T>(path: string, query: Record<string, string | numbe
     headers: {
       'x-api-key': getApiKey()
     },
-    cache: 'no-store'
+    next: { revalidate: 300 }
   });
 
   if (!response.ok) {

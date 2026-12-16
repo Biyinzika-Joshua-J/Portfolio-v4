@@ -4,7 +4,7 @@ import BlogPostCard from '@/components/blog/BlogPostCard';
 import CategoryCard from '@/components/blog/CategoryCard';
 import { getAllOrganiCategories, getOrganiFeaturedPosts } from '@/lib/organi';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: 'Blog | Biyinzika Joshua',

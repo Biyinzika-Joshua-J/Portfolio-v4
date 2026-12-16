@@ -14,7 +14,7 @@ import {
   type OrganiCategoryListItem
 } from '@/lib/organi';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 interface BlogPostPageProps {
   params: {
