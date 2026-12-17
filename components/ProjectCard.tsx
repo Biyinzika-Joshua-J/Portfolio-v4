@@ -91,12 +91,14 @@ const ProjectCard = ({
         <p className="mt-auto text-sm text-muted-foreground">{technologies.join(' · ')}</p>
         {featured && caseStudyUrl && (
           <div className="flex flex-wrap gap-2">
+            {/* Restore the Case Study button when the Brains article is published.
             <Button asChild size="sm">
               <Link href={caseStudyUrl} target="_blank" rel="noopener noreferrer">
                 <BookOpen aria-hidden="true" size={16} className="mr-2" />
                 Case Study
               </Link>
             </Button>
+            */}
             <Button asChild size="sm" variant="outline">
               <Link href={url} target="_blank" rel="noopener noreferrer">
                 <ExternalLink aria-hidden="true" size={16} className="mr-2" />
