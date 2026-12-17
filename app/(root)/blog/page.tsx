@@ -18,7 +18,7 @@ export default async function BlogPage() {
   ]);
   const categories =
     categoryResult.status === 'fulfilled'
-      ? categoryResult.value.filter((category) => category.counts.posts > 1)
+      ? categoryResult.value.filter((category) => category.counts.posts > 0)
       : [];
   const featuredPosts = featuredResult.status === 'fulfilled' ? featuredResult.value.items : [];
 
