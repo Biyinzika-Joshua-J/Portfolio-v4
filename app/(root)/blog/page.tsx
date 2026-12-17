@@ -16,7 +16,10 @@ export default async function BlogPage() {
     getAllOrganiCategories(true),
     getOrganiFeaturedPosts(6)
   ]);
-  const categories = categoryResult.status === 'fulfilled' ? categoryResult.value : [];
+  const categories =
+    categoryResult.status === 'fulfilled'
+      ? categoryResult.value.filter((category) => category.counts.posts > 1)
+      : [];
   const featuredPosts = featuredResult.status === 'fulfilled' ? featuredResult.value.items : [];
 
   return (

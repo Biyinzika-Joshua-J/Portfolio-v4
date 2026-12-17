@@ -25,6 +25,17 @@ export const ProjectsData = [
     url: 'https://tenaar.com'
   },
   {
+    title: 'Brains',
+    description:
+      'A learning and revision platform that helps students master academic subjects through interactive quizzes, flashcards, detailed explanations and gamified learning. Currently used by 19+ students from the School of Computing at Nkumba University, with content across more than 12 subjects.',
+    technologies: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
+    image: '/logos/brains.png',
+    url: 'https://cs-brains.vercel.app/',
+    caseStudyUrl: '/blog/brains-case-study',
+    metrics: ['19+ Students', '12+ Subjects'],
+    featured: true
+  },
+  {
     title: 'Pepa',
     description:
       'A content management platform that allows developers to add blogging functionality to their applications without building a publishing system from scratch. Pepa also powers the blog on this website.',
@@ -36,9 +47,10 @@ export const ProjectsData = [
     title: 'Sorting Algorithms Visualizer',
     description:
       'An interactive application that helps users understand sorting algorithms by visualizing how data is rearranged at each step. It includes bubble sort, selection sort, insertion sort, merge sort and quicksort.',
-    technologies: ['TypeScript', 'React.js'],
+    technologies: ['JavaScript', 'React.js'],
     image: '',
-    url: 'https://cs-sorting-algorithms-visualizer.netlify.app/'
+    url: 'https://cs-sorting-algorithms-visualizer.netlify.app/',
+    githubUrl: 'https://github.com/Biyinzika-Joshua-J/sorting-algorithm-animations'
   },
   {
     title: 'Liistr',
@@ -52,9 +64,10 @@ export const ProjectsData = [
     title: 'Tabioo',
     description:
       'A visual database design tool for creating entity-relationship diagrams. It helps developers plan database structures and understand relationships between different entities before implementation.',
-    technologies: ['Next.js'],
+    technologies: ['Next.js', 'PostgreSQL'],
     image: '/logos/tabioo.ico',
-    url: 'https://tabioo.josh-codes.dev/schema'
+    url: 'https://tabioo.josh-codes.dev/schema',
+    githubUrl: 'https://github.com/Biyinzika-Joshua-J/tabioo'
   },
   {
     title: 'Recursive Descent Parser',
@@ -62,7 +75,8 @@ export const ProjectsData = [
       'A parser built from scratch in JavaScript that processes a programming language with JavaScript-like syntax and converts it into an abstract syntax tree for further processing.',
     technologies: ['JavaScript'],
     image: '/logos/github.jpg',
-    url: 'https://github.com/Biyinzika-Joshua-J/Predictive-Recursive-Descent-Parser'
+    url: 'https://github.com/Biyinzika-Joshua-J/Predictive-Recursive-Descent-Parser',
+    githubUrl: 'https://github.com/Biyinzika-Joshua-J/Predictive-Recursive-Descent-Parser'
   },
   {
     title: 'Inverted Index',
@@ -70,7 +84,8 @@ export const ProjectsData = [
       'A Python implementation of an inverted index that organizes words and their locations across a collection of documents, allowing users to retrieve relevant documents without searching through each one individually.',
     technologies: ['Python'],
     image: '/logos/github.jpg',
-    url: 'https://github.com/Biyinzika-Joshua-J/Expansive_Search'
+    url: 'https://github.com/Biyinzika-Joshua-J/Expansive_Search',
+    githubUrl: 'https://github.com/Biyinzika-Joshua-J/Expansive_Search'
   }
 ];
 

@@ -102,10 +102,7 @@ export default function Home() {
               </div>
             </DialogContent>
           </Dialog>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button type="button" variant="outline" className="w-full sm:w-auto">
-              Download Resume
-            </Button>
+          <div className="mt-6">
             <Button asChild className="w-full sm:w-auto">
               <a href="mailto:joshuabiyinzika22@gmail.com">Contact Me</a>
             </Button>
@@ -136,6 +133,10 @@ export default function Home() {
                   technologies={project.technologies}
                   image={project.image}
                   url={project.url}
+                  githubUrl={project.githubUrl}
+                  caseStudyUrl={project.caseStudyUrl}
+                  metrics={project.metrics}
+                  featured={project.featured}
                 />
               ))}
             </div>

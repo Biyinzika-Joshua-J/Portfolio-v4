@@ -27,7 +27,7 @@ const ArticleCard = ({
 }: Props) => {
   return (
     <Link href={url} target="_blank" className="break-inside-avoid mb-10 block">
-      <Card className="hover:bg-secondary group rounded-3xl  transition-colors">
+      <Card className="group rounded-3xl border-slate-200 bg-slate-100 transition-colors hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800">
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex space-x-2 items-center">
